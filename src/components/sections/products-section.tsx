@@ -1,72 +1,51 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { AccentTitle } from '@/components/ui/accent-title';
+import { Bottle } from '@/components/brand/bottle';
 import { PRODUCTS } from '@/config/site';
 import { TONE } from '@/lib/tones';
 import { cn } from '@/lib/utils';
 
 export function ProductsSection() {
   return (
-    <section id="products" className="container-page py-[clamp(64px,8vw,120px)]">
-      <ScrollReveal className="mb-[clamp(28px,4vw,48px)] flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <h2 className="font-display text-[clamp(36px,4.6vw,64px)] font-medium leading-[1.04] tracking-[-0.03em]">
-          <AccentTitle text={PRODUCTS.title} accent={PRODUCTS.accent} />
+    <section id="products" aria-labelledby="products-title" className="container-page py-[clamp(64px,8vw,120px)]">
+      <div className="mb-[clamp(28px,4vw,48px)] flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <h2
+          id="products-title"
+          className="font-display text-[clamp(36px,4.6vw,64px)] font-medium leading-[1.04] tracking-[-0.035em]"
+        >
+          {PRODUCTS.title}
         </h2>
-        <p className="text-[15px] text-ink-soft">{PRODUCTS.intro}</p>
-      </ScrollReveal>
+        <p className="text-[16px] text-ink-soft">{PRODUCTS.intro}</p>
+      </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {PRODUCTS.items.map((product, index) => (
-          <ScrollReveal key={product.name} delay={index * 0.08} className="h-full">
-            <article
-              className={cn(
-                'group relative flex h-full flex-col overflow-hidden border border-[var(--color-border-hairline)] bg-surface transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(20,43,111,0.25)]',
-                // Product-colour bar along the top edge.
-                "before:absolute before:inset-x-0 before:top-0 before:z-[1] before:h-[6px] before:content-['']",
-                TONE[product.tone].bar,
-              )}
-            >
-              <div className={cn('relative aspect-[4/3.4] overflow-hidden', TONE[product.tone].wash)}>
-                <Image
-                  src={product.image}
-                  alt={product.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className={cn('object-cover transition-transform duration-500 group-hover:scale-[1.02]', product.position)}
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {PRODUCTS.items.map((product) => (
+          <article key={product.slug} className="group relative flex flex-col">
+            <div className={cn('flex justify-center px-[18%] pt-[10%]', TONE[product.tone].solid)}>
+              <Bottle
+                kind={product.slug === 'omega-3' ? 'omega-3' : 'magnesium'}
+                className="max-w-[260px] transition-transform duration-500 group-hover:-translate-y-1.5"
+              />
+            </div>
+            <div className="flex flex-1 flex-col border-x border-b border-[var(--color-border-hairline)] p-[clamp(22px,3vw,36px)]">
+              <h3 className="flex items-center justify-between gap-4 font-display text-[clamp(30px,3vw,44px)] font-medium leading-none tracking-[-0.025em]">
+                <Link href={`/products/${product.slug}`} className="after:absolute after:inset-0 after:content-['']">
+                  {product.name}
+                </Link>
+                <ArrowRight
+                  className="h-6 w-6 flex-none transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden
                 />
-              </div>
-              <div className="flex flex-1 flex-col p-[clamp(22px,3vw,36px)]">
-                <h3 className="mb-5 flex items-center justify-between gap-4 font-display text-[clamp(28px,3vw,40px)] font-medium leading-[1.05] tracking-[-0.02em]">
-                  <Link href={`/products/${product.slug}`} className="after:absolute after:inset-0 after:content-['']">
-                    {product.name}
-                  </Link>
-                  <ArrowRight
-                    className="h-6 w-6 flex-none text-ink-soft transition-transform duration-300 group-hover:translate-x-1"
-                    aria-hidden
-                  />
-                </h3>
-                <p className="mb-3 text-[15px] font-medium text-ink-muted">
-                  Label will state
-                </p>
-                <ul className="border-t border-[var(--color-border-hairline)]">
-                  {product.labelWillState.map((line) => (
-                    <li
-                      key={line}
-                      className="border-b border-[var(--color-border-hairline)] py-3 text-[15px] text-ink-soft"
-                    >
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </ScrollReveal>
+              </h3>
+              <p className="mt-2 text-[17px] text-ink-soft">{product.tagline}</p>
+              <p className="mt-6 text-[15px] font-medium">The label will state</p>
+              <p className="mt-1 text-[15px] leading-[1.6] text-ink-soft">{product.labelWillState.join(', ')}.</p>
+            </div>
+          </article>
         ))}
       </div>
 
-      <p className="mt-5 text-sm text-ink-muted">{PRODUCTS.caption}</p>
+      <p className="mt-5 text-[14px] text-ink-muted">{PRODUCTS.caption}</p>
     </section>
   );
 }

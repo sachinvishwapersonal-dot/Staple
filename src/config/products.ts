@@ -24,7 +24,7 @@ export interface ProductRecord {
   tagline: string;
   taglineAccent: string;
   image: string;
-  /** First item is the pack concept; the rest are illustrative stock photos. */
+  /** Illustrative stock photos, shown after the drawn pack concept. */
   gallery: GalleryImage[];
   /** Product colour: Omega-3 sun, Magnesium moon. */
   tone: ProductTone;
@@ -47,7 +47,6 @@ export const PRODUCT_LIST: ProductRecord[] = [
     taglineAccent: 'on the label.',
     image: '/assets/products/final/omega3-bottle-final.jpg',
     gallery: [
-      { src: '/assets/products/final/omega3-bottle-final.jpg', alt: 'Staple Omega-3 bottle on a yellow set', caption: 'Pack concept. Formulation and label not final.', position: 'object-center' },
       { src: '/assets/stock/softgels-on-grey.jpg', alt: 'Golden softgels on a grey surface', caption: 'Illustrative stock photo. Not the final product.' },
       { src: '/assets/stock/lemon-on-yellow.jpg', alt: 'A lemon on a yellow background', caption: 'Illustrative stock photo.' },
     ],
@@ -107,7 +106,6 @@ export const PRODUCT_LIST: ProductRecord[] = [
     taglineAccent: 'on the label.',
     image: '/assets/products/final/magnesium-bottle-final.jpg',
     gallery: [
-      { src: '/assets/products/final/magnesium-bottle-final.jpg', alt: 'Staple Magnesium bottle on a grey-blue set', caption: 'Pack concept. Formulation and label not final.', position: 'object-center' },
       { src: '/assets/stock/powder-scoop.jpg', alt: 'A scoop of white powder', caption: 'Illustrative stock photo. Not the final product.' },
       { src: '/assets/stock/dusk-hills.jpg', alt: 'A dusk sky over hills', caption: 'Illustrative stock photo.' },
     ],

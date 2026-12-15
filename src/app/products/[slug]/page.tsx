@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Check, ChevronRight, Plus } from 'lucide-react';
+import { Bottle } from '@/components/brand/bottle';
 import { ProductGallery } from '@/components/product/product-gallery';
 import { AccentTitle } from '@/components/ui/accent-title';
 import { Button } from '@/components/ui/button';
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     title,
     description: product.summary,
     alternates: { canonical: `/products/${product.slug}` },
-    openGraph: { title, description: product.summary, url: `/products/${product.slug}`, images: [product.image] },
+    openGraph: { title, description: product.summary, url: `/products/${product.slug}` },
   };
 }
 
@@ -73,7 +74,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         <div className="grid grid-cols-1 items-start gap-[clamp(32px,5vw,72px)] lg:grid-cols-[1.1fr_1fr]">
           <ScrollReveal>
-            <ProductGallery images={product.gallery} wash={tone.wash} />
+            <ProductGallery
+              kind={product.slug === 'omega-3' ? 'omega-3' : 'magnesium'}
+              name={product.name}
+              images={product.gallery}
+              solid={tone.solid}
+              wash={tone.wash}
+            />
           </ScrollReveal>
 
           <ScrollReveal className="lg:sticky lg:top-[96px]">
@@ -364,8 +371,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
             href={`/products/${other.slug}`}
             className="group grid grid-cols-[96px_1fr_auto] items-center gap-5 border-y border-[var(--color-border-mid)] py-6 sm:grid-cols-[140px_1fr_auto]"
           >
-            <span className={cn('relative block aspect-square overflow-hidden', otherTone.wash)}>
-              <Image src={other.image} alt="" fill sizes="140px" className={cn('object-cover', other.position)} />
+            <span className={cn('flex aspect-square items-end justify-center overflow-hidden px-[18%] pt-[8%]', otherTone.solid)}>
+              <Bottle kind={other.slug === 'omega-3' ? 'omega-3' : 'magnesium'} />
             </span>
             <span>
               <span className="block text-sm text-ink-muted">Next</span>

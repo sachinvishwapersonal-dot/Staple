@@ -5,37 +5,86 @@ export const SITE = {
   title: 'Staple Wellness | Omega-3 and Magnesium Supplements, India',
   description:
     'Omega-3 and magnesium supplements for India, in development. Dose, form and lab results will be published. Formulations are not final.',
-  url: 'https://staplewellness.in',
+  url: 'https://www.staplewellness.com',
 } as const;
 
 // Root-relative anchors so the nav also works from product pages.
 export const NAV_LINKS = [
-  { label: 'Why Staple', href: '/#why' },
+  { label: 'Read a label', href: '/#read' },
   { label: 'Products', href: '/#products' },
-  { label: 'Guides', href: '/#guides' },
+  { label: 'Progress', href: '/#progress' },
   { label: 'FAQ', href: '/#faq' },
 ] as const;
 
 export const HERO = {
   title: 'The science of feeling normal again.',
   accent: 'normal again.',
-  primary: 'Join the waitlist',
-  secondary: 'Label guides',
+  lead: 'Omega-3 and magnesium for India, with the numbers that matter printed on the front of the label.',
+  note: 'One email when the label and Batch 01 lab results are published. No payment is taken.',
 } as const;
 
-export const WHY = {
-  title: 'Why Staple',
-  accent: 'Staple',
-  body: [
-    'Many supplements sold in India are hard to compare. Omega-3 labels often give the weight of the fish oil rather than how much EPA and DHA it holds. Magnesium labels often give the weight of the compound rather than the magnesium in it. Blends list one total weight for several ingredients.',
-    'Staple will sell two everyday supplements with these numbers stated clearly on the label, and will publish lab results for each batch once testing begins.',
+// "Read a label": the homepage's working example. Each line is a phrase you
+// will meet on supplement labels in India, and what it does and does not tell you.
+export const READ = {
+  title: 'Read a label the way we will print ours',
+  intro:
+    'Many supplements sold in India are hard to compare. Pick a label line to see what it leaves out.',
+  tabs: [
+    {
+      id: 'omega-3',
+      label: 'Omega-3',
+      lines: [
+        {
+          printed: 'Fish oil',
+          amount: '1000 mg',
+          says: 'This is the weight of the oil. Only part of it is EPA and DHA.',
+          ask: 'EPA + DHA per serving',
+        },
+        {
+          printed: 'Omega-3 form',
+          amount: 'Not stated',
+          says: 'Omega-3 oil is sold as triglycerides, re-esterified triglycerides (rTG) or ethyl esters.',
+          ask: 'The form, named on the label',
+        },
+      ],
+    },
+    {
+      id: 'magnesium',
+      label: 'Magnesium',
+      lines: [
+        {
+          printed: 'Magnesium (as bisglycinate)',
+          amount: '500 mg',
+          says: 'This could be the whole compound or the magnesium in it. The label should say which.',
+          ask: 'Elemental magnesium per serving',
+        },
+        {
+          printed: 'Magnesium compound',
+          amount: 'Not stated',
+          says: 'Oxide, citrate and bisglycinate are different compounds with different magnesium content.',
+          ask: 'The compound, named on the label',
+        },
+      ],
+    },
+    {
+      id: 'blends',
+      label: 'Blends',
+      lines: [
+        {
+          printed: 'Proprietary blend',
+          amount: '750 mg',
+          says: 'One total weight for several ingredients. You cannot tell how much of each is inside.',
+          ask: 'An amount for every ingredient',
+        },
+      ],
+    },
   ],
+  exampleNote: 'Example lines, not taken from any one brand.',
 } as const;
 
 export const PUBLISH = {
-  title: 'Published for each product',
-  accent: 'each product',
-  lead: 'Four things every Staple product page will show, before you buy.',
+  title: 'What every Staple page will show',
+  lead: 'Before you buy, for each product.',
   items: [
     {
       title: 'Dose',
@@ -65,31 +114,8 @@ export const PRODUCTS = {
   caption: 'Pack concept. Formulation and label not final.',
 } as const;
 
-export const GUIDES = {
-  title: 'Reading a label',
-  accent: 'a label',
-  items: [
-    {
-      title: 'EPA and DHA, not oil weight',
-      body: '"1000 mg fish oil" is oil weight. Only part is EPA and DHA. Compare EPA+DHA per serving.',
-    },
-    {
-      title: 'Omega-3 form',
-      body: 'Omega-3 oil is sold as triglycerides, re-esterified triglycerides (rTG) or ethyl esters. The label should say which.',
-    },
-    {
-      title: 'Elemental magnesium, not compound weight',
-      body: 'Labels may list compound weight (bisglycinate, citrate, oxide). Only part of it is magnesium. Compare elemental magnesium per serving.',
-    },
-    {
-      title: 'Blends hide amounts',
-      body: 'A blend gives one total weight for several ingredients, not the amount of each.',
-    },
-  ],
-} as const;
-
 export const STATUS = {
-  title: 'Status',
+  title: 'Before orders open',
   items: [
     { label: 'Final formulation', state: 'In progress' },
     { label: 'FSSAI product approval', state: 'Pending' },
@@ -126,11 +152,13 @@ export const FAQ = {
 } as const;
 
 export const WAITLIST = {
-  title: 'Waitlist',
-  body: 'You get an email when the label and Batch 01 test results are published. No payment is taken.',
+  title: 'Read the label before you buy',
+  body: 'Join the waitlist and you get one email when the label and Batch 01 lab results are published. No payment is taken.',
   interestLabel: 'Interested in',
-  submit: 'Join',
-  done: 'You are on the list.',
+  submit: 'Join the waitlist',
+  done: 'You are on the waitlist.',
+  doneBody: 'We will email you when the label and Batch 01 lab results are published.',
+  error: 'Your email was not saved. Check your connection and try again.',
 } as const;
 
 export const FOOTER = {

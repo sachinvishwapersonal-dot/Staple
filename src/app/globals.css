@@ -258,6 +258,26 @@
   .float-slow-delay {
     animation: float-y 7s ease-in-out -3.5s infinite;
   }
+
+  /* Hero bottles rise into place once, on load. */
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-rise {
+    animation: rise-in 900ms var(--ease-std) 120ms both;
+  }
+
+  .hero-rise-late {
+    animation-delay: 260ms;
+  }
 }
 
 /* Scrollbar — quiet, matched to the parchment field. */

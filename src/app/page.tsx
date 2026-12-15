@@ -1,9 +1,7 @@
 import { HeroSection } from '@/components/sections/hero-section';
-import { StaplesBand } from '@/components/sections/staples-band';
-import { WhySection } from '@/components/sections/why-section';
-import { PublishSection } from '@/components/sections/publish-section';
+import { ReadLabelSection } from '@/components/sections/read-label-section';
 import { ProductsSection } from '@/components/sections/products-section';
-import { GuidesSection } from '@/components/sections/guides-section';
+import { ProgressSection } from '@/components/sections/progress-section';
 import { FaqSection } from '@/components/sections/faq-section';
 import { WaitlistSection } from '@/components/sections/waitlist-section';
 import { SITE } from '@/config/site';
@@ -24,11 +22,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <HeroSection />
-      <StaplesBand />
-      <WhySection />
-      <PublishSection />
+      <ReadLabelSection />
       <ProductsSection />
-      <GuidesSection />
+      <ProgressSection />
       <FaqSection />
       <WaitlistSection />
     </>
