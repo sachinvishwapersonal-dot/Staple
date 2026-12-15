@@ -170,12 +170,13 @@
     padding-inline: clamp(20px, 4vw, 48px);
   }
 
-  /* Italic serif accent inside a sans headline. */
+  /* Accent phrase inside a headline: same font, weight and style as the
+     rest of the sentence, so a heading reads as one line of type. */
   .accent {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.035em;
+    font-family: inherit;
+    font-style: normal;
+    font-weight: inherit;
+    letter-spacing: inherit;
   }
 
   /* Short rule that sits above a standalone paragraph. */
