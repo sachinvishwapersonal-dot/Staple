@@ -4,10 +4,12 @@ import { z } from 'zod';
 /*
  * Waitlist signups.
  *
- * Each signup is forwarded as JSON to WAITLIST_WEBHOOK_URL (a Google Sheets
- * Apps Script, Zapier/Make hook or an email-tool endpoint). Until that
- * variable is set, the route refuses the signup with 503 so the form can say
- * so, instead of telling people they are on a list that does not exist.
+ * Each signup is forwarded as JSON to WAITLIST_WEBHOOK_URL, the Google Apps
+ * Script web app bound to the "Staple Wellness waitlist" sheet. The body
+ * carries WAITLIST_WEBHOOK_SECRET, which the script checks before it adds a
+ * row, and the script answers {"ok":true} once the row is written. Until the
+ * URL is set, the route refuses the signup with 503 so the form can say so,
+ * instead of telling people they are on a list that does not exist.
  */
 
 const schema = z.object({
@@ -51,10 +53,18 @@ export async function POST(request: Request) {
     const res = await fetch(webhook, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ...signup, createdAt: new Date().toISOString() }),
+      body: JSON.stringify({
+        ...signup,
+        createdAt: new Date().toISOString(),
+        secret: process.env.WAITLIST_WEBHOOK_SECRET ?? '',
+      }),
       cache: 'no-store',
+      redirect: 'follow',
     });
     if (!res.ok) throw new Error(`webhook ${res.status}`);
+    // Apps Script answers 200 even when the script fails, so read its reply.
+    const reply = (await res.json().catch(() => null)) as { ok?: boolean } | null;
+    if (!reply?.ok) throw new Error('webhook did not confirm the row');
   } catch (error) {
     console.error('waitlist forward failed', error);
     return NextResponse.json({ error: 'upstream' }, { status: 502 });
