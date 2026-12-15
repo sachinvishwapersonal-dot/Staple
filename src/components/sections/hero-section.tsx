@@ -30,11 +30,11 @@ function Note({ title, body, className }: { title: string; body: string; classNa
 export function HeroSection() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-lemon">
-      <div className="container-page grid items-center gap-[clamp(32px,4vw,64px)] py-[clamp(40px,6vw,88px)] lg:grid-cols-[1.05fr_1fr]">
+      <div className="container-page grid items-center gap-[clamp(32px,4vw,64px)] py-[clamp(40px,6vw,88px)] lg:grid-cols-[1.12fr_0.95fr]">
         <div>
           <h1
             id="hero-title"
-            className="font-display text-[clamp(50px,7.2vw,116px)] font-medium leading-[0.9] tracking-[-0.055em] text-ink"
+            className="font-display text-[clamp(48px,6.2vw,96px)] font-medium leading-[0.9] tracking-[-0.055em] text-ink"
           >
             <span className="block">{line1}</span>
             <span className="block">{line2}</span>
