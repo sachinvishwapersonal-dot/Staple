@@ -1,26 +1,18 @@
 import type { Metadata } from 'next';
-import { DM_Sans, JetBrains_Mono, Tinos } from 'next/font/google';
+import { Figtree, JetBrains_Mono } from 'next/font/google';
 import { SiteChrome } from '@/components/layout/site-chrome';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SITE } from '@/config/site';
 import './globals.css';
 
-// Free stand-ins for Ritual's licensed type pairing (see globals.css):
-// DM Sans for the geometric sans (CircularXX), Tinos for the Times-style
-// serif (Dutch801 Rm BT).
-const dmSans = DM_Sans({
+// One family for headings and body, as leading wellness brands do (Ritual
+// and Wellbeing Nutrition use Circular; AG1, Seed, Thorne and Hims each use
+// one grotesk). Figtree is the closest free match to Circular.
+const figtree = Figtree({
   subsets: ['latin'],
-  variable: '--font-dm-sans',
+  variable: '--font-figtree',
   display: 'swap',
   weight: ['400', '500', '600', '700'],
-});
-
-const tinos = Tinos({
-  subsets: ['latin'],
-  variable: '--font-tinos',
-  display: 'swap',
-  weight: ['400', '700'],
-  style: ['normal', 'italic'],
 });
 
 const mono = JetBrains_Mono({
@@ -55,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${tinos.variable} ${mono.variable}`}>
+    <html lang="en" className={`${figtree.variable} ${mono.variable}`}>
       <body>
         <a
           href="#content"

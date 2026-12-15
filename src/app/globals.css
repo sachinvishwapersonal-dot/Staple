@@ -45,15 +45,14 @@
   --color-border-mid: #D0D5E2;
   --color-border-strong: rgba(20, 43, 111, 0.32);
 
-  /* Typography — the Ritual pairing: geometric sans for headings and body,
-     Times-style serif italic for one accent phrase per headline.
-     Ritual uses CircularXX (Lineto) and Dutch801 Rm BT (Bitstream/Monotype).
-     Both are commercial fonts; they are listed first so they take over once
-     Staple buys web licences and adds @font-face rules for the files.
-     Until then the free stand-ins load: DM Sans and Tinos (Times metrics). */
-  --font-display: "CircularXX", var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-body: "CircularXX", var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Dutch801 Rm BT", var(--font-tinos), "Times New Roman", serif;
+  /* Typography — one family for headings and body, the way Ritual, AG1,
+     Seed, Thorne, Hims and Wellbeing Nutrition set their sites. Figtree is
+     the closest free match to Circular. Hierarchy comes from size and
+     weight, not from a second typeface. --font-serif stays as an alias so
+     older class names keep working. */
+  --font-display: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-body);
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Radii */
@@ -324,9 +323,10 @@
     gap: 10px;
   }
 
+  /* Lead and body paragraphs: same family as the headings. */
   .prose-serif {
-    font-family: var(--font-serif);
-    line-height: 1.6;
+    font-family: var(--font-body);
+    line-height: 1.55;
   }
 
   /* Soft yellow light behind a centred statement. */

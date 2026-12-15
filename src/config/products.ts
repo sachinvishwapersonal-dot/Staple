@@ -20,7 +20,7 @@ export interface GalleryImage {
 export interface ProductRecord {
   slug: string;
   name: string;
-  /** Short line under the name; `taglineAccent` is set in the italic serif. */
+  /** Short line under the name; `taglineAccent` marks the accent phrase. */
   tagline: string;
   taglineAccent: string;
   image: string;

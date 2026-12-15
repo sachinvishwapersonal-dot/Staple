@@ -1,10 +1,10 @@
 interface AccentTitleProps {
   text: string;
-  /** Substring of `text` set in the italic serif. Ignored if it is not found. */
+  /** Substring of `text` marked as the accent phrase (same font as the rest). Ignored if it is not found. */
   accent?: string;
 }
 
-/** Sans headline with one phrase set in the italic editorial serif. */
+/** Headline with one marked accent phrase, set in the same font as the rest. */
 export function AccentTitle({ text, accent }: AccentTitleProps) {
   const start = accent ? text.lastIndexOf(accent) : -1;
   if (!accent || start === -1) return <>{text}</>;

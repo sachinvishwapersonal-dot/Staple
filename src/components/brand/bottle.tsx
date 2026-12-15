@@ -147,7 +147,7 @@ export function Bottle({ kind, className, title }: BottleProps) {
           y="186"
           textAnchor="middle"
           fill="#142B6F"
-          style={{ fontFamily: 'var(--font-dm-sans), sans-serif', fontWeight: 600, letterSpacing: '-0.04em' }}
+          style={{ fontFamily: 'var(--font-figtree), sans-serif', fontWeight: 600, letterSpacing: '-0.04em' }}
           fontSize="25"
         >
           Staple
@@ -158,7 +158,7 @@ export function Bottle({ kind, className, title }: BottleProps) {
           y="212"
           textAnchor="middle"
           fill="#142B6F"
-          style={{ fontFamily: 'var(--font-tinos), serif', fontStyle: 'italic', letterSpacing: '-0.02em' }}
+          style={{ fontFamily: 'var(--font-figtree), sans-serif', fontWeight: 500, letterSpacing: '-0.02em' }}
           fontSize="19"
         >
           {NAME[kind]}
@@ -168,7 +168,7 @@ export function Bottle({ kind, className, title }: BottleProps) {
           y="232"
           textAnchor="middle"
           fill="#62719F"
-          style={{ fontFamily: 'var(--font-dm-sans), sans-serif' }}
+          style={{ fontFamily: 'var(--font-figtree), sans-serif' }}
           fontSize="8.5"
         >
           Formula in development

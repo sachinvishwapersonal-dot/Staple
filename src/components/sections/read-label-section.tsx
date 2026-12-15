@@ -87,7 +87,7 @@ export function ReadLabelSection() {
                       )}
                     >
                       <span className="font-medium">{item.printed}</span>
-                      <span className={cn('tabular-nums', item.amount === 'Not stated' && 'prose-serif italic text-ink-soft')}>
+                      <span className={cn('tabular-nums', item.amount === 'Not stated' && 'prose-serif text-ink-soft')}>
                         {item.amount}
                       </span>
                     </button>
@@ -111,7 +111,7 @@ export function ReadLabelSection() {
             </div>
             <div className="border-t border-[var(--color-border-strong)] pt-5">
               <p className="caps text-ink-soft">Look for</p>
-              <p className="prose-serif mt-2 text-[clamp(20px,1.8vw,24px)] italic">{line.ask}</p>
+              <p className="prose-serif mt-2 text-[clamp(20px,1.8vw,24px)]">{line.ask}</p>
             </div>
           </div>
         </div>
