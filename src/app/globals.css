@@ -278,6 +278,10 @@
   .hero-rise-late {
     animation-delay: 260ms;
   }
+
+  .hero-rise-note {
+    animation-delay: 560ms;
+  }
 }
 
 /* Scrollbar — quiet, matched to the parchment field. */
