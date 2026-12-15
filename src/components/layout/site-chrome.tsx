@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { SiteHeader } from './site-header';
+import { AnnouncementBar, SiteHeader } from './site-header';
 import { MobileNav } from './mobile-nav';
 
 export function SiteChrome() {
@@ -9,6 +9,7 @@ export function SiteChrome() {
 
   return (
     <>
+      <AnnouncementBar />
       <SiteHeader onOpenMenu={() => setMenuOpen(true)} />
       <MobileNav open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>

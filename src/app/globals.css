@@ -283,6 +283,56 @@
     animation-delay: 560ms;
   }
 
+  /* Ritual-style pieces shared across sections. */
+  .caps {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Small rectangular tag that sits above a feature headline. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding-inline: 10px;
+    border-radius: 4px;
+    background: var(--color-lemon);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Text link with a 2px underline and a corner arrow. */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 3px;
+    border-bottom: 2px solid currentColor;
+    font-size: 16px;
+    font-weight: 500;
+    transition: gap 220ms var(--ease-std);
+  }
+
+  .arrow-link:hover,
+  .arrow-link:focus-visible {
+    gap: 10px;
+  }
+
+  .prose-serif {
+    font-family: var(--font-serif);
+    line-height: 1.6;
+  }
+
+  /* Soft yellow light behind a centred statement. */
+  .glow {
+    background: radial-gradient(60% 70% at 50% 50%, var(--color-butter) 0%, var(--color-lemon-wash) 45%, rgba(255, 255, 255, 0) 75%);
+  }
+
   /* The promise strip under the hero slides by one copy of its list, then loops. */
   @keyframes marquee {
     from {

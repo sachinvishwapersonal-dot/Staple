@@ -1,6 +1,7 @@
 import { HeroSection } from '@/components/sections/hero-section';
 import { ReadLabelSection } from '@/components/sections/read-label-section';
 import { ProductsSection } from '@/components/sections/products-section';
+import { StatementSection } from '@/components/sections/statement-section';
 import { ProgressSection } from '@/components/sections/progress-section';
 import { FaqSection } from '@/components/sections/faq-section';
 import { WaitlistSection } from '@/components/sections/waitlist-section';
@@ -22,8 +23,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <HeroSection />
-      <ReadLabelSection />
       <ProductsSection />
+      <StatementSection />
+      <ReadLabelSection />
       <ProgressSection />
       <FaqSection />
       <WaitlistSection />

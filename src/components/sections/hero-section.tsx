@@ -36,11 +36,11 @@ export function HeroSection() {
           <div>
             <h1
               id="hero-title"
-              className="font-display text-[clamp(44px,5vw,80px)] font-medium leading-[0.96] tracking-[-0.045em] text-ink"
+              className="font-display text-[clamp(44px,5vw,80px)] font-normal leading-[0.96] tracking-[-0.045em] text-ink"
             >
               {lead} <span className="accent whitespace-nowrap">{HERO.accent}</span>
             </h1>
-            <p className="mt-6 max-w-[32ch] text-[clamp(18px,1.45vw,21px)] leading-[1.45] text-ink-soft">
+            <p className="mt-6 max-w-[32ch] prose-serif text-[clamp(18px,1.45vw,21px)] text-ink">
               {HERO.lead}
             </p>
           </div>
@@ -62,7 +62,7 @@ export function HeroSection() {
  * without a jump. Screen readers get the list once. */
 function PromiseStrip() {
   return (
-    <div className="mt-2 overflow-hidden bg-ink py-4 text-white">
+    <div className="mt-2 overflow-hidden border-y border-[var(--color-border-hairline)] bg-white py-4 text-ink">
       <ul className="sr-only">
         {PROMISES.map((p) => (
           <li key={p}>{p}</li>
@@ -72,9 +72,9 @@ function PromiseStrip() {
         {[0, 1].map((copy) => (
           <div key={copy} className="flex shrink-0 items-center">
             {[...PROMISES, ...PROMISES].map((p, i) => (
-              <span key={i} className="flex items-center whitespace-nowrap text-[15px] font-medium">
+              <span key={i} className="caps flex items-center whitespace-nowrap">
                 <span className="px-8">{p}</span>
-                <span className="size-1.5 rounded-full bg-lemon" />
+                <span className="size-2 rotate-45 bg-lemon" />
               </span>
             ))}
           </div>

@@ -1,15 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { Check } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PUBLISH, READ } from '@/config/site';
 import { cn } from '@/lib/utils';
 
 /*
- * "Read a label": a typical label as a small supplement panel. Pick a tab,
- * then a printed line, and the right-hand note says what that line leaves out
- * and what to look for instead. Under it, the four things every Staple page
- * will publish.
+ * "Read a label", laid out like a ritual.com feature block: a yellow tag,
+ * a large regular-weight headline, serif body. Pick a tab, then a printed
+ * line, and the note beside it says what that line leaves out. Under it,
+ * the four things every Staple page will publish, as Ritual-style pillars.
  */
 export function ReadLabelSection() {
   const [tabIndex, setTabIndex] = useState(0);
@@ -23,19 +23,22 @@ export function ReadLabelSection() {
   };
 
   return (
-    <section id="read" aria-labelledby="read-title" className="bg-paper py-[clamp(64px,8vw,120px)]">
+    <section id="read" aria-labelledby="read-title" className="py-[clamp(72px,9vw,136px)]">
       <div className="container-page">
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-          <h2
-            id="read-title"
-            className="max-w-[16ch] font-display text-[clamp(36px,4.6vw,64px)] font-medium leading-[1.02] tracking-[-0.035em]"
-          >
-            {READ.title}
-          </h2>
-          <p className="max-w-[40ch] text-[clamp(17px,1.4vw,19px)] leading-[1.55] text-ink-soft">{READ.intro}</p>
+        <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
+          <div>
+            <span className="chip">Label check</span>
+            <h2
+              id="read-title"
+              className="mt-6 max-w-[16ch] font-display text-[clamp(38px,4.6vw,68px)] font-normal leading-[1.02] tracking-[-0.04em]"
+            >
+              {READ.title}
+            </h2>
+          </div>
+          <p className="prose-serif max-w-[42ch] text-[clamp(18px,1.4vw,20px)] text-ink">{READ.intro}</p>
         </div>
 
-        <div role="tablist" aria-label="Label type" className="mt-[clamp(32px,4vw,56px)] flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Label type" className="mt-[clamp(36px,4vw,56px)] flex flex-wrap gap-2">
           {READ.tabs.map((item, index) => (
             <button
               key={item.id}
@@ -46,8 +49,10 @@ export function ReadLabelSection() {
               aria-controls="read-panel"
               onClick={() => chooseTab(index)}
               className={cn(
-                'h-[46px] rounded-full border-[1.5px] px-6 text-[15px] font-medium transition-colors',
-                index === tabIndex ? 'border-ink bg-ink text-white' : 'border-[var(--color-border-mid)] bg-white hover:border-ink',
+                'h-[44px] rounded-full border px-5 text-[15px] font-medium transition-colors',
+                index === tabIndex
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-[var(--color-border-mid)] bg-white text-ink hover:border-ink',
               )}
             >
               {item.label}
@@ -59,32 +64,30 @@ export function ReadLabelSection() {
           id="read-panel"
           role="tabpanel"
           aria-labelledby={`read-tab-${tab.id}`}
-          className="mt-5 grid gap-5 lg:grid-cols-[1.1fr_1fr]"
+          className="mt-5 grid gap-3 lg:grid-cols-[1.1fr_1fr]"
         >
           {/* A typical label */}
-          <div className="border-[3px] border-ink bg-white p-[clamp(20px,3vw,32px)]">
-            <div className="flex items-baseline justify-between gap-4 border-b-[10px] border-ink pb-3">
-              <p className="font-display text-[clamp(24px,2.6vw,34px)] font-medium leading-none tracking-[-0.02em]">
-                A typical label
-              </p>
-              <p className="text-[14px] text-ink-soft">Per serving</p>
+          <div className="rounded-[16px] border border-[var(--color-border-hairline)] bg-white p-[clamp(20px,3vw,36px)]">
+            <div className="flex items-baseline justify-between gap-4 border-b-[6px] border-ink pb-4">
+              <p className="font-display text-[clamp(22px,2.2vw,30px)] leading-none tracking-[-0.02em]">A typical label</p>
+              <p className="caps text-ink-soft">Per serving</p>
             </div>
             <ul>
               {tab.lines.map((item, index) => {
                 const active = index === lineIndex;
                 return (
-                  <li key={item.printed} className="border-b border-[var(--color-border-mid)] last:border-b-0">
+                  <li key={item.printed} className="border-b border-[var(--color-border-hairline)] last:border-b-0">
                     <button
                       type="button"
                       aria-pressed={active}
                       onClick={() => setLineIndex(index)}
                       className={cn(
-                        'flex w-full items-baseline justify-between gap-4 px-3 py-4 text-left text-[17px] transition-colors',
+                        'flex w-full items-baseline justify-between gap-4 rounded-[8px] px-3 py-4 text-left text-[17px] transition-colors',
                         active ? 'bg-lemon' : 'hover:bg-lemon-wash',
                       )}
                     >
                       <span className="font-medium">{item.printed}</span>
-                      <span className={cn('tabular-nums', item.amount === 'Not stated' && 'italic text-ink-soft')}>
+                      <span className={cn('tabular-nums', item.amount === 'Not stated' && 'prose-serif italic text-ink-soft')}>
                         {item.amount}
                       </span>
                     </button>
@@ -96,43 +99,46 @@ export function ReadLabelSection() {
           </div>
 
           {/* What that line means */}
-          <div aria-live="polite" className="flex flex-col justify-between gap-8 bg-ink p-[clamp(24px,3vw,40px)] text-white">
+          <div
+            aria-live="polite"
+            className="flex flex-col justify-between gap-10 rounded-[16px] bg-lemon-wash p-[clamp(24px,3vw,44px)]"
+          >
             <div>
-              <p className="text-[15px] text-white/60">{line.printed}</p>
-              <p className="mt-3 max-w-[30ch] font-display text-[clamp(22px,2.2vw,30px)] leading-[1.25] tracking-[-0.015em]">
+              <p className="caps text-ink-soft">{line.printed}</p>
+              <p className="mt-4 max-w-[26ch] font-display text-[clamp(24px,2.4vw,34px)] leading-[1.2] tracking-[-0.02em]">
                 {line.says}
               </p>
             </div>
-            <div className="border-t border-white/20 pt-5">
-              <p className="text-[15px] text-white/60">Look for</p>
-              <p className="mt-1 text-[clamp(20px,1.8vw,24px)] font-medium text-lemon">{line.ask}</p>
+            <div className="border-t border-[var(--color-border-strong)] pt-5">
+              <p className="caps text-ink-soft">Look for</p>
+              <p className="prose-serif mt-2 text-[clamp(20px,1.8vw,24px)] italic">{line.ask}</p>
             </div>
           </div>
         </div>
 
-        {/* What Staple will publish */}
-        <div className="mt-[clamp(56px,7vw,96px)] grid gap-8 lg:grid-cols-[1fr_2fr]">
-          <div>
-            <h3 className="font-display text-[clamp(26px,2.6vw,36px)] font-medium leading-[1.1] tracking-[-0.02em]">
+        {/* What Staple will publish, as three-pillar style columns */}
+        <div className="mt-[clamp(72px,8vw,120px)]">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <h3 className="max-w-[20ch] font-display text-[clamp(30px,3.2vw,46px)] font-normal leading-[1.08] tracking-[-0.03em]">
               {PUBLISH.title}
             </h3>
-            <p className="mt-3 text-[16px] text-ink-soft">{PUBLISH.lead}</p>
+            <a href="/#waitlist" className="arrow-link self-start sm:self-auto">
+              Get the email when it is
+              <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </a>
           </div>
-          <ul className="grid gap-x-8 sm:grid-cols-2">
+          <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {PUBLISH.items.map((item) => (
-              <li key={item.title} className="flex gap-3 border-t-[1.5px] border-ink py-5">
-                <span className="mt-0.5 grid h-6 w-6 flex-none place-items-center rounded-full bg-lemon">
-                  <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
-                </span>
-                <span>
-                  <span className="block text-[18px] font-medium">{item.title}</span>
-                  <span className="mt-1 block max-w-[36ch] text-[15px] leading-[1.55] text-ink-soft">{item.body}</span>
-                </span>
+              <li key={item.title} className="border-t border-ink pt-5">
+                <p className="caps text-ink-soft">{item.title}</p>
+                <p className="prose-serif mt-4 max-w-[32ch] text-[17px] text-ink">{item.body}</p>
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-[14px] text-ink-muted">
+            {PUBLISH.lead} {PUBLISH.note}
+          </p>
         </div>
-        <p className="mt-6 text-[14px] text-ink-muted">{PUBLISH.note}</p>
       </div>
     </section>
   );

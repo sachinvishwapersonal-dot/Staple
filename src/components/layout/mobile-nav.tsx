@@ -27,13 +27,14 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
           />
           <motion.nav
             aria-label="Mobile navigation"
-            className="fixed right-0 top-0 z-[191] flex h-full w-[min(340px,88vw)] flex-col bg-surface p-6 shadow-[-24px_0_60px_rgba(20,43,111,0.18)]"
-            initial={{ x: '100%' }}
+            className="fixed left-0 top-0 z-[191] flex h-full w-[min(380px,88vw)] flex-col bg-surface p-6 shadow-[24px_0_60px_rgba(20,43,111,0.18)]"
+            initial={{ x: '-100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
+            exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
           >
-            <div className="mb-6 flex items-center justify-end">
+            <div className="mb-6 flex items-center justify-between">
+              <span className="caps text-ink-soft">Menu</span>
               <button
                 type="button"
                 onClick={onClose}
@@ -49,7 +50,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                   <a
                     href={link.href}
                     onClick={onClose}
-                    className="block border-b border-[var(--color-border-hairline)] py-4 font-display text-xl text-ink"
+                    className="block border-b border-[var(--color-border-hairline)] py-4 font-display text-[26px] tracking-[-0.02em] text-ink"
                   >
                     {link.label}
                   </a>
