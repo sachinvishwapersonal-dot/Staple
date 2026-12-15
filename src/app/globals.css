@@ -282,6 +282,20 @@
   .hero-rise-note {
     animation-delay: 560ms;
   }
+
+  /* The promise strip under the hero slides by one copy of its list, then loops. */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee {
+    animation: marquee 48s linear infinite;
+  }
 }
 
 /* Scrollbar — quiet, matched to the parchment field. */
@@ -311,5 +325,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .marquee {
+    animation: none !important;
   }
 }

@@ -21,7 +21,21 @@ export const HERO = {
   accent: 'normal again.',
   lead: 'Omega-3 and magnesium for India, with the numbers that matter printed on the front of the label.',
   note: 'One email when the label and Batch 01 lab results are published. No payment is taken.',
+  image: {
+    src: '/assets/stock/softgel-on-yellow.jpg',
+    alt: 'A single amber softgel on a yellow surface, with more softgels out of focus behind it.',
+  },
 } as const;
+
+// What the label will print, shown in the strip under the hero.
+export const PROMISES = [
+  'EPA + DHA per serving, on the front',
+  'The magnesium compound, named',
+  'Elemental magnesium per serving',
+  'An amount for every ingredient',
+  'No proprietary blends',
+  'Lab results, published',
+] as const;
 
 // "Read a label": the homepage's working example. Each line is a phrase you
 // will meet on supplement labels in India, and what it does and does not tell you.
