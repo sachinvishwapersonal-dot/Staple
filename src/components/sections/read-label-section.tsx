@@ -23,7 +23,7 @@ export function ReadLabelSection() {
   };
 
   return (
-    <section id="read" aria-labelledby="read-title" className="py-[clamp(72px,9vw,136px)]">
+    <section id="read" aria-labelledby="read-title" className="pb-[clamp(72px,9vw,136px)] pt-[clamp(24px,3vw,48px)]">
       <div className="container-page">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-end">
           <div>

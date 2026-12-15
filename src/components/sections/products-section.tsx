@@ -28,7 +28,7 @@ export function ProductsSection() {
           <article key={product.slug} className="group relative">
             <div
               className={cn(
-                'relative flex aspect-square items-center justify-center overflow-hidden rounded-[16px]',
+                'relative flex aspect-square items-center sm:aspect-[5/4] justify-center overflow-hidden rounded-[16px]',
                 TILE[product.tone],
               )}
             >
@@ -37,7 +37,7 @@ export function ProductsSection() {
               </span>
               <Bottle
                 kind={product.slug === 'omega-3' ? 'omega-3' : 'magnesium'}
-                className="w-[44%] max-w-[280px] transition-transform duration-500 group-hover:-translate-y-2"
+                className="w-[40%] max-w-[240px] transition-transform duration-500 group-hover:-translate-y-2"
               />
               <span className="absolute bottom-4 right-4 inline-flex h-[40px] items-center rounded-full bg-white px-5 text-[14px] font-medium">
                 View label plan
